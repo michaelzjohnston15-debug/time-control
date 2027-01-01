@@ -13,8 +13,7 @@
     "LimbAnimatorMixin",
     "ProjectileMixin",
     "ArrowMixin",
-    "ItemEntityMixin",
-    "FireVisualMixin"
+    "ItemEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1
