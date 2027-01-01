@@ -44,8 +44,16 @@ public class TimeControlClient implements ClientModInitializer {
                         client.player.getOffHandStack().isOf(TimeControl.TIME_CORE);
 
                     if (holdingCore) {
-                        client.getServer().execute(() ->
-                            TimeControl.FROZEN = !TimeControl.FROZEN
+                        client.getServer().execute(() -> {
+    TimeControl.FROZEN = !TimeControl.FROZEN;
+
+    client.player.sendMessage(
+        net.minecraft.text.Text.literal(
+            TimeControl.FROZEN ? "TIME FROZEN!" : "TIME RESUMED!"
+        ),
+        false
+    );
+});
                         );
                     }
                 }
