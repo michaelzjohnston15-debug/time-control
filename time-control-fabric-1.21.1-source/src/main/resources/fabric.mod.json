@@ -4,9 +4,10 @@
   "version": "${version}",
   "name": "Time Control",
   "description": "A crafted Time Core unlocks time-control abilities.",
-  "environment": "*","mixins": [
-  "timecontrol.mixins.json"
-],
+  "environment": "*",
+  "mixins": [
+    "timecontrol.mixins.json"
+  ],
   "entrypoints": {
     "main": ["com.example.timecontrol.TimeControl"],
     "client": ["com.example.timecontrol.TimeControlClient"]
