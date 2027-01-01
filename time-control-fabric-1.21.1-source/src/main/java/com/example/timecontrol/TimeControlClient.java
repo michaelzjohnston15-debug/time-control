@@ -1,3 +1,4 @@
+
 package com.example.timecontrol;
 
 import net.fabricmc.api.ClientModInitializer;
@@ -19,34 +20,37 @@ public class TimeControlClient implements ClientModInitializer {
             "key.timecontrol.freeze", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_Z,
             "category.timecontrol"
         ));
+
         slowKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
             "key.timecontrol.slow", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_X,
             "category.timecontrol"
         ));
+
         fastKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
             "key.timecontrol.fast", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_C,
             "category.timecontrol"
         ));
+
         normalKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
             "key.timecontrol.normal", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_V,
             "category.timecontrol"
         ));
 
-ClientTickEvents.END_CLIENT_TICK.register(client -> {
-    while (freezeKey.wasPressed()) {
-        if (client.player != null && client.getServer() != null) {
-            boolean holdingCore =
-                client.player.getMainHandStack().isOf(TimeControl.TIME_CORE) ||
-                client.player.getOffHandStack().isOf(TimeControl.TIME_CORE);
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (freezeKey.wasPressed()) {
+                if (client.player != null && client.getServer() != null) {
+                    boolean holdingCore =
+                        client.player.getMainHandStack().isOf(TimeControl.TIME_CORE) ||
+                        client.player.getOffHandStack().isOf(TimeControl.TIME_CORE);
 
-            if (holdingCore) {
-                client.getServer().execute(() ->
-                    TimeControl.FROZEN = !TimeControl.FROZEN
-                );
+                    if (holdingCore) {
+                        client.getServer().execute(() ->
+                            TimeControl.FROZEN = !TimeControl.FROZEN
+                        );
+                    }
+                }
             }
-        }
-    }
-});
         });
     }
 }
+
