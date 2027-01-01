@@ -1,0 +1,8 @@
+{
+  "item.timecontrol.time_core": "Time Core",
+  "key.timecontrol.freeze": "Freeze Time",
+  "key.timecontrol.slow": "Slow Motion",
+  "key.timecontrol.fast": "Fast Forward",
+  "key.timecontrol.normal": "Return to Normal",
+  "category.timecontrol": "Time Control"
+}

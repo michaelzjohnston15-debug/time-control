@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CBC",
+    "CEC",
+    "DND"
+  ],
+  "key": {
+    "C": { "item": "minecraft:clock" },
+    "B": { "item": "minecraft:beacon" },
+    "E": { "item": "minecraft:elytra" },
+    "D": { "item": "minecraft:diamond_block" },
+    "N": { "item": "minecraft:netherite_block" }
+  },
+  "result": {
+    "id": "timecontrol:time_core",
+    "count": 1
+  }
+}
