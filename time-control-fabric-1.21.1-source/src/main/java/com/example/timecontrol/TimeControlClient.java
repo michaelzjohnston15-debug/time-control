@@ -32,13 +32,21 @@ public class TimeControlClient implements ClientModInitializer {
             "category.timecontrol"
         ));
 
-        ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            // Keybinds are registered now. Server-authoritative time effects and
-            // the Time Core activation check are the next implementation layer.
-            while (freezeKey.wasPressed()) { }
-            while (slowKey.wasPressed()) { }
-            while (fastKey.wasPressed()) { }
-            while (normalKey.wasPressed()) { }
+ClientTickEvents.END_CLIENT_TICK.register(client -> {
+    while (freezeKey.wasPressed()) {
+        if (client.player != null && client.getServer() != null) {
+            boolean holdingCore =
+                client.player.getMainHandStack().isOf(TimeControl.TIME_CORE) ||
+                client.player.getOffHandStack().isOf(TimeControl.TIME_CORE);
+
+            if (holdingCore) {
+                client.getServer().execute(() ->
+                    TimeControl.FROZEN = !TimeControl.FROZEN
+                );
+            }
+        }
+    }
+});
         });
     }
 }
