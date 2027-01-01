@@ -19,7 +19,7 @@ public abstract class EntityMixin {
     ) {
         LivingEntity entity = (LivingEntity) (Object) this;
 
-        if (TimeControl.FROZEN) {
+        if (TimeControl.FROZEN && !(entity instanceof net.minecraft.entity.player.PlayerEntity)) {
             entity.setVelocity(0, 0, 0);
             ci.cancel();
         }
