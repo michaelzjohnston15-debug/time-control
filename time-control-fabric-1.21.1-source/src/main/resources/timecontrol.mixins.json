@@ -4,9 +4,10 @@
   "package": "com.example.timecontrol.mixin",
   "compatibilityLevel": "JAVA_21",
 "mixins": [
-  "EntityMixin",
-  "MobEntityMixin",
-  "SquidEntityMixin"
+    "EntityMixin",
+    "MobEntityMixin",
+    "SquidEntityMixin",
+    "FluidMixin"
 ],
   "injectors": {
     "defaultRequire": 1
