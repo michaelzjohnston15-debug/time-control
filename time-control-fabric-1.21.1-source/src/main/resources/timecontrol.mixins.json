@@ -9,8 +9,9 @@
     "SquidEntityMixin",
     "FluidMixin",
     "LimbAnimatorMixin",
-    "ProjectileMixin",
-    "ItemEntityMixin"
+"ProjectileMixin",
+"ArrowMixin",
+"ItemEntityMixin"
 ],
   "injectors": {
     "defaultRequire": 1
