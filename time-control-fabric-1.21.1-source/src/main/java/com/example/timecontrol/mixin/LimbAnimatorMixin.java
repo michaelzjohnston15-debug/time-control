@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class LimbAnimatorMixin {
 
     @Inject(
-        method = "updateLimbs(FF)V",
+      method = "updateLimbs(FFF)V",
         at = @At("HEAD"),
         cancellable = true
     )
