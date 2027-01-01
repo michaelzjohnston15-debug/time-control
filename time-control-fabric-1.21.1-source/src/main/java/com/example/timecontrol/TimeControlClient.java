@@ -1,4 +1,5 @@
 
+
 package com.example.timecontrol;
 
 import net.fabricmc.api.ClientModInitializer;
@@ -6,6 +7,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
+import net.minecraft.text.Text;
 import org.lwjgl.glfw.GLFW;
 
 public class TimeControlClient implements ClientModInitializer {
@@ -45,20 +47,20 @@ public class TimeControlClient implements ClientModInitializer {
 
                     if (holdingCore) {
                         client.getServer().execute(() -> {
-    TimeControl.FROZEN = !TimeControl.FROZEN;
+                            TimeControl.FROZEN = !TimeControl.FROZEN;
 
-    client.player.sendMessage(
-        net.minecraft.text.Text.literal(
-            TimeControl.FROZEN ? "TIME FROZEN!" : "TIME RESUMED!"
-        ),
-        false
-    );
-});
-                        );
+                            client.player.sendMessage(
+                                Text.literal(
+                                    TimeControl.FROZEN
+                                        ? "TIME FROZEN!"
+                                        : "TIME RESUMED!"
+                                ),
+                                false
+                            );
+                        });
                     }
                 }
             }
         });
     }
 }
-
