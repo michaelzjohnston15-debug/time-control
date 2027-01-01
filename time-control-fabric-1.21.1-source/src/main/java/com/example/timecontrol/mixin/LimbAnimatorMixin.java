@@ -16,9 +16,10 @@ public abstract class LimbAnimatorMixin {
         cancellable = true
     )
     private void timecontrol$freezeAnimation(
-        float speed,
-        float multiplier,
-        CallbackInfo ci
+      float speed,
+float multiplier,
+float multiplier2,
+CallbackInfo ci
     ) {
         if (TimeControl.FROZEN) {
             ci.cancel();
