@@ -8,7 +8,6 @@
     "MobEntityMixin",
     "SquidEntityMixin",
     "FluidMixin",
-    "EntityFreezeMixin"
 ],
   "injectors": {
     "defaultRequire": 1
