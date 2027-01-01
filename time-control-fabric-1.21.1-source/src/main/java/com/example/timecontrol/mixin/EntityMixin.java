@@ -59,8 +59,8 @@ public abstract class EntityMixin {
             ci.cancel();
         }
     }
-        @Inject(
-           @Inject(
+
+    @Inject(
         method = "updateLimbs(F)V",
         at = @At("HEAD"),
         cancellable = true
@@ -91,17 +91,5 @@ public abstract class EntityMixin {
             ci.cancel();
         }
     }
-        at = @At("HEAD"),
-        cancellable = true
-    )
-    private void timecontrol$freezeLegAnimation(
-        float posDelta,
-        CallbackInfo ci
-    ) {
-        LivingEntity entity = (LivingEntity) (Object) this;
-
-        if (TimeControl.FROZEN && !(entity instanceof PlayerEntity)) {
-            ci.cancel();
-        }
-    }
 }
+
