@@ -5,9 +5,6 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "MobEntityMixin",
-    "SquidEntityMixin",
-    "FishEntityMixin",
-    "BeeEntityMixin",
     "FluidMixin",
     "LimbAnimatorMixin",
     "ProjectileMixin",
