@@ -10,6 +10,7 @@ import net.minecraft.util.Identifier;
 
 public class TimeControl implements ModInitializer {
     public static final String MOD_ID = "timecontrol";
+    public static volatile boolean FROZEN = false;
 
     public static Item TIME_CORE;
 
