@@ -3,16 +3,15 @@
   "minVersion": "0.8",
   "package": "com.example.timecontrol.mixin",
   "compatibilityLevel": "JAVA_21",
-"mixins": [
-    "EntityMixin",
-    "MobEntityMixin",
-    "SquidEntityMixin",
-    "FluidMixin",
-    "LimbAnimatorMixin",
+"EntityMixin",
+"MobEntityMixin",
+"SquidEntityMixin",
+"BeeEntityMixin",
+"FluidMixin",
+"LimbAnimatorMixin",
 "ProjectileMixin",
 "ArrowMixin",
 "ItemEntityMixin"
-],
   "injectors": {
     "defaultRequire": 1
   }
