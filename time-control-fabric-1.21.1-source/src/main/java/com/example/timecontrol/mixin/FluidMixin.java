@@ -2,15 +2,15 @@
 package com.example.timecontrol.mixin;
 
 import com.example.timecontrol.TimeControl;
-import net.minecraft.fluid.FluidState;
-import net.minecraft.world.World;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.fluid.Fluid;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(World.class)
+@Mixin(ServerWorld.class)
 public abstract class FluidMixin {
 
     @Inject(
@@ -20,7 +20,7 @@ public abstract class FluidMixin {
     )
     private void timecontrol$freezeFluids(
         BlockPos pos,
-        FluidState state,
+        Fluid fluid,
         CallbackInfo ci
     ) {
         if (TimeControl.FROZEN) {
