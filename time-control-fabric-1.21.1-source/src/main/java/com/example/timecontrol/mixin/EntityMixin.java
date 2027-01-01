@@ -1,6 +1,8 @@
 
 package com.example.timecontrol.mixin;
 
+import net.minecraft.entity.damage.DamageSource;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.example.timecontrol.TimeControl;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -89,6 +91,24 @@ public abstract class EntityMixin {
 
         if (TimeControl.FROZEN && !(entity instanceof PlayerEntity)) {
             ci.cancel();
+        }
+    }
+        @Inject(
+        method = "damage(Lnet/minecraft/entity/damage/DamageSource;F)Z",
+        at = @At("HEAD"),
+        cancellable = true
+    )
+    private void timecontrol$blockEnvironmentalDamage(
+        DamageSource source,
+        float amount,
+        CallbackInfoReturnable<Boolean> cir
+    ) {
+        LivingEntity entity = (LivingEntity) (Object) this;
+
+        if (TimeControl.FROZEN
+            && !(entity instanceof PlayerEntity)
+            && !(source.getAttacker() instanceof PlayerEntity)) {
+            cir.setReturnValue(false);
         }
     }
 }
