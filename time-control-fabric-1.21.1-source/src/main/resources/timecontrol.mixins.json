@@ -6,6 +6,7 @@
 "EntityMixin",
 "MobEntityMixin",
 "SquidEntityMixin",
+"FishEntityMixin",
 "BeeEntityMixin",
 "FluidMixin",
 "LimbAnimatorMixin",
