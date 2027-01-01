@@ -60,7 +60,37 @@ public abstract class EntityMixin {
         }
     }
         @Inject(
+           @Inject(
         method = "updateLimbs(F)V",
+        at = @At("HEAD"),
+        cancellable = true
+    )
+    private void timecontrol$freezeLegAnimation(
+        float posDelta,
+        CallbackInfo ci
+    ) {
+        LivingEntity entity = (LivingEntity) (Object) this;
+
+        if (TimeControl.FROZEN && !(entity instanceof PlayerEntity)) {
+            ci.cancel();
+        }
+    }
+
+    @Inject(
+        method = "updateLimbs(Z)V",
+        at = @At("HEAD"),
+        cancellable = true
+    )
+    private void timecontrol$freezeFlutterAnimation(
+        boolean flutter,
+        CallbackInfo ci
+    ) {
+        LivingEntity entity = (LivingEntity) (Object) this;
+
+        if (TimeControl.FROZEN && !(entity instanceof PlayerEntity)) {
+            ci.cancel();
+        }
+    }
         at = @At("HEAD"),
         cancellable = true
     )
