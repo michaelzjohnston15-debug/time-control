@@ -10,8 +10,7 @@
     "FluidMixin",
     "LimbAnimatorMixin",
     "ProjectileMixin",
-    "ItemEntityMixin",
-    "FireVisualMixin"
+    "ItemEntityMixin"
 ],
   "injectors": {
     "defaultRequire": 1
